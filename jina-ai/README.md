@@ -35,7 +35,7 @@ optional). It's OS-aware:
 - **macOS**: runs in a dedicated **colima profile** `jina-ai` (isolated from
   your other profiles), reached via docker context `colima-jina-ai`.
   ```sh
-  colima start --profile jina-ai
+  colima start --profile jina-ai --activate=false
   docker --context colima-jina-ai compose up -d
   ```
 - **Linux (Arch, etc.)**: uses the native Docker daemon directly — no colima

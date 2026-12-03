@@ -11,7 +11,7 @@
     <array>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>/opt/homebrew/bin/colima start --profile jina-ai &amp;&amp; /usr/local/bin/docker --context colima-jina-ai compose -f __HOME__/Development/jina-ai/docker-compose.yml up -d</string>
+        <string>colima start --profile jina-ai --activate=false &amp;&amp; docker --context colima-jina-ai compose -f __HERE__/docker-compose.yml up -d</string>
     </array>
 
     <key>RunAtLoad</key>
@@ -25,8 +25,8 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>__HOME__/Development/jina-ai/launchd.out.log</string>
+    <string>__HERE__/launchd.out.log</string>
     <key>StandardErrorPath</key>
-    <string>__HOME__/Development/jina-ai/launchd.err.log</string>
+    <string>__HERE__/launchd.err.log</string>
 </dict>
 </plist>

@@ -18,12 +18,12 @@ case "$OS" in
     Darwin)
         have colima || { echo "colima not found: brew install colima docker docker-compose"; exit 1; }
         
-        colima start --profile jina-ai
+        colima start --profile jina-ai --activate=false --memory 4
         docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
         
-        # LaunchAgent from template (__HOME__ -> $HOME).
+        # LaunchAgent from template (__HERE__ -> this dir).
         PLIST="$HOME/Library/LaunchAgents/com.jina-ai.plist"
-        sed "s#__HOME__#$HOME#g; s#/Users/paulius/Development/jina-ai#$HERE#g" \
+        sed "s#__HERE__#$HERE#g" \
         "$HERE/com.jina-ai.plist.template" > "$PLIST"
         launchctl unload "$PLIST" 2>/dev/null || true
         launchctl load "$PLIST"
@@ -53,5 +53,5 @@ esac
 
 # Wait for readiness instead of a blind sleep.
 echo "Waiting for Reader on localhost:3333 ..."
-curl --retry 30 --retry-delay 1 --retry-connrefused -fsS \
+curl --retry 60 --retry-delay 1 --retry-all-errors -fsS \
 http://localhost:3333/https://jina.ai >/dev/null && echo "Reader up."

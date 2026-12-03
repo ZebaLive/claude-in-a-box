@@ -13,7 +13,7 @@
     <array>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>/opt/homebrew/bin/colima start --profile jina-ai &amp;&amp; /usr/local/bin/docker --context colima-jina-ai compose -f __HOME__/.claude/monitoring/docker-compose.yml up -d</string>
+        <string>colima start --profile jina-ai --activate=false &amp;&amp; docker --context colima-jina-ai compose -f __HOME__/.claude/monitoring/docker-compose.yml up -d</string>
     </array>
 
     <key>RunAtLoad</key>

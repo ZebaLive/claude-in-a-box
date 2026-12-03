@@ -20,7 +20,7 @@ Darwin)
   have colima || { echo "colima not found: brew install colima docker docker-compose"; exit 1; }
 
   # Idempotent; co-exists with the jina LaunchAgent on the same profile.
-  colima start --profile jina-ai
+  colima start --profile jina-ai --activate=false
   docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
 
   PLIST="$HOME/Library/LaunchAgents/com.claude-code-otel.plist"
