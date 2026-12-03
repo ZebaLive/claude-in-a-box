@@ -36,6 +36,7 @@ optional). It's OS-aware:
   your other profiles), reached via docker context `colima-jina-ai`.
   ```sh
   launchctl kickstart -k gui/$(id -u)/com.paulius.jina-ai   # (re)start the VM
+  until docker --context colima-jina-ai info >/dev/null 2>&1; do sleep 2; done
   docker --context colima-jina-ai compose up -d
   ```
 - **Linux (Arch, etc.)**: uses the native Docker daemon directly — no colima

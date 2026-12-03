@@ -84,5 +84,5 @@ It normally keeps itself up via its login service. Restart that service, don't
   `curl --retry 60 --retry-delay 2 --retry-all-errors -fsS -o /dev/null http://localhost:3333/https://example.com`
 - Linux: `systemctl --user restart claude-jina-ai.service`
 
-Service not installed? Run `jina-ai/setup-jina.sh` from the claude-in-a-box
+Still down, or service not installed? Run `jina-ai/setup-jina.sh` from the claude-in-a-box
 checkout (default `~/.claude-in-a-box`).

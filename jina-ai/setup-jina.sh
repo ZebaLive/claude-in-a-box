@@ -24,6 +24,8 @@ case "$OS" in
         sed "s#__HERE__#$HERE#g" \
         "$HERE/com.jina-ai.plist.template" > "$PLIST"
         launchctl unload "$PLIST" 2>/dev/null || true
+        # A VM still running from a shell would make the agent's start a no-op.
+        colima stop --profile jina-ai 2>/dev/null || true
         launchctl load "$PLIST"
 
         echo "Waiting for the jina-ai colima VM ..."
