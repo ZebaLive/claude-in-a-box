@@ -19,8 +19,9 @@ case "$OS" in
 Darwin)
   have colima || { echo "colima not found: brew install colima docker docker-compose"; exit 1; }
 
-  # Idempotent; co-exists with the jina LaunchAgent on the same profile.
-  colima start --profile jina-ai --activate=false
+  # The jina LaunchAgent (jina-ai/setup-jina.sh) owns the shared jina-ai VM.
+  timeout 300 sh -c 'until docker --context colima-jina-ai info >/dev/null 2>&1; do sleep 2; done' \
+    || { echo "jina-ai colima VM not running: run jina-ai/setup-jina.sh first"; exit 1; }
   docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
 
   PLIST="$HOME/Library/LaunchAgents/com.claude-code-otel.plist"

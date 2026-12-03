@@ -18,15 +18,17 @@ case "$OS" in
     Darwin)
         have colima || { echo "colima not found: brew install colima docker docker-compose"; exit 1; }
         
-        colima start --profile jina-ai --activate=false --memory 4
-        docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
-        
-        # LaunchAgent from template (__HERE__ -> this dir).
+        # The LaunchAgent starts the VM; don't `colima start` here, or the VM
+        # belongs to this shell and dies with it.
         PLIST="$HOME/Library/LaunchAgents/com.jina-ai.plist"
         sed "s#__HERE__#$HERE#g" \
         "$HERE/com.jina-ai.plist.template" > "$PLIST"
         launchctl unload "$PLIST" 2>/dev/null || true
         launchctl load "$PLIST"
+
+        echo "Waiting for the jina-ai colima VM ..."
+        timeout 300 sh -c 'until docker --context colima-jina-ai info >/dev/null 2>&1; do sleep 2; done'
+        docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
     ;;
     Linux)
         have docker || { echo "docker not found: sudo pacman -S docker docker-compose"; exit 1; }

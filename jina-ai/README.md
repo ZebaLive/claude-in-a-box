@@ -35,7 +35,7 @@ optional). It's OS-aware:
 - **macOS**: runs in a dedicated **colima profile** `jina-ai` (isolated from
   your other profiles), reached via docker context `colima-jina-ai`.
   ```sh
-  colima start --profile jina-ai --activate=false
+  launchctl kickstart -k gui/$(id -u)/com.paulius.jina-ai   # (re)start the VM
   docker --context colima-jina-ai compose up -d
   ```
 - **Linux (Arch, etc.)**: uses the native Docker daemon directly — no colima
@@ -53,8 +53,11 @@ curl http://localhost:3333/https://jina.ai
 
 `setup-jina.sh` installs and enables the login service for you:
 
-- **macOS**: a LaunchAgent (`~/Library/LaunchAgents/com.jina-ai.plist`) starts
-  the `jina-ai` colima profile at login. Logs: `launchd.{out,err}.log`.
+- **macOS**: a LaunchAgent (`~/Library/LaunchAgents/com.jina-ai.plist`) runs
+  the `jina-ai` colima profile in the foreground with `KeepAlive`, so launchd
+  owns the VM and restarts it if it dies. Start it through the agent, not with
+  a bare `colima start --profile jina-ai`: a VM started from a shell dies with
+  that shell. Logs: `launchd.{out,err}.log`.
   ```sh
   launchctl unload ~/Library/LaunchAgents/com.jina-ai.plist   # stop permanently
   ```
