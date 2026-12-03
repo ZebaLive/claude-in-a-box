@@ -5,16 +5,19 @@
     <key>Label</key>
     <string>com.paulius.jina-ai</string>
 
-    <!-- Start the jina-ai colima profile at login. The reader container has
-         restart: unless-stopped, so it comes back once the VM is up. -->
+    <!-- launchd owns the VM (foreground + KeepAlive, like `brew services start colima`):
+         a VM started from a shell dies with that shell's process tree.
+         Containers have restart: unless-stopped, so they come back with the VM. -->
     <key>ProgramArguments</key>
     <array>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>/opt/homebrew/bin/colima start --profile jina-ai &amp;&amp; /usr/local/bin/docker --context colima-jina-ai compose -f __HOME__/Development/jina-ai/docker-compose.yml up -d</string>
+        <string>exec colima start --profile jina-ai --activate=false --memory 4 --foreground</string>
     </array>
 
     <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
     <true/>
 
     <!-- PATH so colima can find its qemu/lima helpers -->
@@ -25,8 +28,8 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>__HOME__/Development/jina-ai/launchd.out.log</string>
+    <string>__HERE__/launchd.out.log</string>
     <key>StandardErrorPath</key>
-    <string>__HOME__/Development/jina-ai/launchd.err.log</string>
+    <string>__HERE__/launchd.err.log</string>
 </dict>
 </plist>

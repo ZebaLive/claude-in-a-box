@@ -18,15 +18,19 @@ case "$OS" in
     Darwin)
         have colima || { echo "colima not found: brew install colima docker docker-compose"; exit 1; }
         
-        colima start --profile jina-ai
-        docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
-        
-        # LaunchAgent from template (__HOME__ -> $HOME).
+        # The LaunchAgent starts the VM; don't `colima start` here, or the VM
+        # belongs to this shell and dies with it.
         PLIST="$HOME/Library/LaunchAgents/com.jina-ai.plist"
-        sed "s#__HOME__#$HOME#g; s#/Users/paulius/Development/jina-ai#$HERE#g" \
+        sed "s#__HERE__#$HERE#g" \
         "$HERE/com.jina-ai.plist.template" > "$PLIST"
         launchctl unload "$PLIST" 2>/dev/null || true
+        # A VM still running from a shell would make the agent's start a no-op.
+        colima stop --profile jina-ai 2>/dev/null || true
         launchctl load "$PLIST"
+
+        echo "Waiting for the jina-ai colima VM ..."
+        timeout 300 sh -c 'until docker --context colima-jina-ai info >/dev/null 2>&1; do sleep 2; done'
+        docker --context colima-jina-ai compose -f "$HERE/docker-compose.yml" up -d
     ;;
     Linux)
         have docker || { echo "docker not found: sudo pacman -S docker docker-compose"; exit 1; }
@@ -53,5 +57,5 @@ esac
 
 # Wait for readiness instead of a blind sleep.
 echo "Waiting for Reader on localhost:3333 ..."
-curl --retry 30 --retry-delay 1 --retry-connrefused -fsS \
+curl --retry 60 --retry-delay 1 --retry-all-errors -fsS \
 http://localhost:3333/https://jina.ai >/dev/null && echo "Reader up."

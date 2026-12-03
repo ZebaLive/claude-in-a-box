@@ -1,6 +1,7 @@
 services:
   minio:
-    image: minio/minio
+    image: jina-ai/minio:local
+    build: { context: ., dockerfile: minio.Dockerfile }
     container_name: jina-minio
     restart: unless-stopped
     ports:
@@ -27,7 +28,8 @@ services:
 
   # One-shot: create the bucket the reader writes screenshots into.
   createbucket:
-    image: minio/mc
+    image: jina-ai/minio:local
+    pull_policy: never
     depends_on:
       minio:
         condition: service_healthy

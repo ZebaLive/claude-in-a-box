@@ -36,6 +36,7 @@ docker (colima on macOS) is a hard requirement, same as Claude Code and git.
 **macOS** needs colima too (the jina/otel stacks run in a colima VM):
 ```sh
 command -v colima docker >/dev/null || brew install colima docker docker-compose
+brew services start colima   # default profile at login; owns the plain `docker` context
 ```
 
 **Linux (Arch and similar)** needs the native Docker daemon + compose plugin,

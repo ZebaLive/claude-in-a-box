@@ -1,6 +1,6 @@
 ---
 name: jina-reader
-description: Fetch a URL as clean content (markdown/html/text, JS-rendered) or screenshot it, using the local self-hosted Jina Reader on localhost:3333. Use as the private, on-machine replacement for WebFetch — whenever you need to read/scrape a web page, PDF, or github.com URL, or capture a screenshot of a URL.
+description: Fetch a URL as clean content (markdown/html/text, JS-rendered) or screenshot it, using the local self-hosted Jina Reader on localhost:3333. Use as the private, on-machine replacement for WebFetch — whenever you need to read/scrape a web page or PDF, or capture a screenshot of a URL. github.com and gist.github.com URLs go to the `gh` CLI instead, not the Reader (see the table inside).
 ---
 
 # jina-reader (local, private)
@@ -10,9 +10,9 @@ Private on-machine WebFetch replacement. No web search (cloud-only, absent).
 
 Env override: `JINA_READER_URL` (default `http://localhost:3333`).
 
-## github.com → try `gh` first
+## github.com → `gh`, not the Reader
 
-Target host is `github.com`? Reach for the GitHub CLI before the Reader. It is
+Target host is `github.com`? Use the GitHub CLI, not the Reader. It is
 authenticated (private repos work), and it returns the data instead of the page
 around it.
 
@@ -77,6 +77,12 @@ resolves (see `jina-ai/README.md` in the claude-in-a-box repo).
 
 ## If localhost:3333 is down
 
-Start it: `cd ~/.claude-in-a-box/jina-ai && ./setup-jina.sh` (idempotent; picks
-colima+LaunchAgent on macOS or native Docker+systemd `--user` on Linux). It
-normally keeps itself up at login via that same login service.
+It normally keeps itself up via its login service. Restart that service, don't
+`colima start` from your shell (a VM started there dies with the shell):
+
+- macOS: `launchctl kickstart -k gui/$(id -u)/com.paulius.jina-ai`, then poll
+  `curl --retry 60 --retry-delay 2 --retry-all-errors -fsS -o /dev/null http://localhost:3333/https://example.com`
+- Linux: `systemctl --user restart claude-jina-ai.service`
+
+Still down, or service not installed? Run `jina-ai/setup-jina.sh` from the claude-in-a-box
+checkout (default `~/.claude-in-a-box`).

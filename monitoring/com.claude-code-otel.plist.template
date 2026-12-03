@@ -5,15 +5,14 @@
     <key>Label</key>
     <string>com.paulius.claude-code-otel</string>
 
-    <!-- Reuses the shared "jina-ai" colima profile (all Claude tooling lives
-         there). colima start is idempotent, so co-existing with the jina
-         LaunchAgent is safe regardless of load order. The container itself
-         has restart: unless-stopped, so it survives VM restarts. -->
+    <!-- Runs in the shared "jina-ai" colima VM, which the jina LaunchAgent owns;
+         wait for it rather than starting it here. The container has
+         restart: unless-stopped, so it survives VM restarts. -->
     <key>ProgramArguments</key>
     <array>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>/opt/homebrew/bin/colima start --profile jina-ai &amp;&amp; /usr/local/bin/docker --context colima-jina-ai compose -f __HOME__/.claude/monitoring/docker-compose.yml up -d</string>
+        <string>timeout 300 sh -c 'until docker --context colima-jina-ai info >/dev/null 2>&amp;1; do sleep 2; done' &amp;&amp; docker --context colima-jina-ai compose -f __HOME__/.claude/monitoring/docker-compose.yml up -d</string>
     </array>
 
     <key>RunAtLoad</key>
