@@ -52,5 +52,5 @@ Linux)
 esac
 
 echo "Waiting for collector health on :13133 ..."
-curl --retry 30 --retry-delay 1 --retry-connrefused -fsS \
+curl --retry 60 --retry-delay 1 --retry-all-errors -fsS \
   http://localhost:13133 >/dev/null && echo "Collector up. Metrics: http://localhost:8889/metrics"
