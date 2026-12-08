@@ -200,7 +200,7 @@ value (a machine-local `settings.json` entry always wins over the merge).
 
 [t3dotgg/tstack](https://github.com/t3dotgg/tstack) ships the PR workflow skills
 (`full-send`, `full-stop`, `council`, `sol-loop`, `file-pr`, `takeover`,
-`babysit-pr`, `modernize`, `leaving-pr-comments`). Install them the way its
+`babysit-pr`, `modernize`, `catch-up`, `leaving-pr-comments`). Install them the way its
 README says, but with `cp -Rn` so a re-run never clobbers skills the human has
 edited locally:
 
