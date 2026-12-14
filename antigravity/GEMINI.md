@@ -30,4 +30,10 @@ this block only orients, it does not restate them):
 - Shared memory backend: `~/.claude-mem/`
 </shared_services>
 
+<pull_requests>
+Follow the `file-pr` skill's guidance for every change description: PR titles and descriptions, and commit messages too (its title guidance for the subject, its problem-then-solution guidance for any body). When opening a PR, invoke the skill. If the repository has a PR template or commit conventions, follow those instead.
+
+To attach screenshots or videos to a PR description or comment, use `gh pr create`, `gh pr edit`, or `gh pr comment` with `--attach <file>` (or `--attach '<file>#<alt text>'`, up to 50 files). Reference the file in `--body-file` (for example `![Alt text](./shot.png)`) and `gh` uploads it to GitHub `user-attachments` and rewrites the link. If `gh` or `--attach` is unavailable or fails, report that to the user and stop — do not attempt workarounds such as orphan `proof/*` branches, committing screenshots to the repo, or uploading to third-party hosts.
+</pull_requests>
+
 <!-- ANTIGRAVITY-IN-A-BOX:END -->
