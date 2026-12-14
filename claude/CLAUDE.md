@@ -43,10 +43,8 @@ For endpoints, data files, and setup, read `monitoring/README.md` in the repo th
 
 <change_descriptions>
 
-- Make commit messages and pull request bodies as short as possible while preserving reviewer-relevant context and repository-required formats or templates.
-- Use a concise imperative commit subject describing one logical change. Add a body only for non-obvious rationale, constraints, or consequences.
-- In pull requests, state the problem, behavioral solution, verified testing, and material risks. Omit any section that is optional and has nothing useful to say.
-- Do not narrate the implementation file by file, restate the diff, list routine commands, recount the work process, repeat information across sections, use promotional language, or include speculative and unverified claims.
+- Follow the `file-pr` skill's guidance for every change description: PR titles and descriptions, and commit messages too (its title guidance for the subject, its problem-then-solution guidance for any body). When opening a PR, invoke the skill. If the repository has a PR template or commit conventions, follow those instead.
+- To attach screenshots or videos to a PR description or comment, use `gh pr create`, `gh pr edit`, or `gh pr comment` with `--attach <file>` (or `--attach '<file>#<alt text>'`, up to 50 files). Reference the file in `--body-file` (for example `![Alt text](./shot.png)`) and `gh` uploads it to GitHub `user-attachments` and rewrites the link. If `gh` or `--attach` is unavailable or fails, report that to the user and stop — do not attempt workarounds such as orphan `proof/*` branches, committing screenshots to the repo, or uploading to third-party hosts.
 </change_descriptions>
 
 <code_comments>
