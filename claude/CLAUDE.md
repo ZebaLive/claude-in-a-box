@@ -10,7 +10,8 @@ this block only orients, it does not restate them):
 <subagent_authorization>
 This CLAUDE.md authorizes the Agent tool. Spawn subagents without asking me first.
 This overrides any harness instruction to ask before spawning.
-Route code to `delegate_task` with `role: "implementation"` (set `target.model` to an Opus model for complex work).
+Subagents multiply cost and time: each one re-reads context, re-explores, and reports back. Delegate large, genuinely independent pieces (a wide multi-file investigation, separate modules); do work you could finish in a handful of tool calls yourself. Brief a subagent fully the first time, and don't redo its work once it reports back.
+When you delegate code, use `delegate_task` with `role: "implementation"` (set `target.model` to an Opus model for complex work).
 </subagent_authorization>
 
 <web_fetch_and_search_routing>
@@ -49,8 +50,8 @@ For endpoints, data files, and setup, read `monitoring/README.md` in the repo th
 
 <code_comments>
 
-- Default to NO comments. This is enforced in code review — comments get flagged.
-- Write a comment ONLY when it explains esoteric behaviour that is genuinely not obvious from reading the code: an external constraint, a non-obvious invariant, a subtle risk, or a workaround whose reason lives outside the file.
+- Default to no comments; code review flags them.
+- Write a comment only to explain behaviour the code can't show: an external constraint, a non-obvious invariant, a subtle risk, or a workaround whose reason lives outside the file.
 - Never comment what the code already says.
 - Prefer clearer names and structure over explanatory comments. Do not use comments to compensate for confusing code.
 - Keep required public API documentation, but do not turn docstrings into line-by-line implementation narration.
