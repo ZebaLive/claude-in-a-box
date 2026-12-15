@@ -3,8 +3,8 @@ Installed tooling and division of labor (rules self-inject via SessionStart hook
 this block only orients, it does not restate them):
 - **ponytail** governs how much to build (lazy-senior discipline; default level `full`).
 - **superpowers** enforces skill discipline (invoke a skill before acting).
-- **claude-mem** is the memory system — persistent cross-session recall of past work. Reach for it whenever you want something from an earlier session (a decision, why something is the way it is, what was already tried) rather than assuming it is lost: `mem-search` skill, or the MCP `search` / `smart_search` / `get_observations` / `timeline` tools. Capture is automatic from the transcript at session end; there is no write API, so never hand-save a memory into it.
-- **rtk** rewrites Bash commands to compact equivalents via a PreToolUse hook (60-90% less token usage); see RTK.md for its meta-commands (`rtk gain`, `rtk discover`, ...).
+- **claude-mem** is the memory system — persistent cross-session recall of past work. Reach for it whenever you want something from an earlier session (a decision, why something is the way it is, what was already tried) rather than assuming it is lost: `mem-search` skill, or the MCP `search` / `smart_search` / `get_observations` / `timeline` tools. Capture is automatic from the transcript at session end; its own instructions cover when to save a note or track work state by hand.
+- **rtk** rewrites Bash commands to compact equivalents via a PreToolUse hook (60-90% less token usage); see RTK.md.
 </stack>
 
 <subagent_authorization>
