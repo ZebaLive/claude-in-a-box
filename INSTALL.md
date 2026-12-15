@@ -107,7 +107,7 @@ session. Refresh it in-session rather than restarting the whole process:
 This loads the newly-installed plugins' agents/skills/hooks into your current
 session immediately. Keep going through the rest of this guide in the same
 session — re-run `/reload-plugins` again after step 7 below, since it also
-adds hooks/settings that your current session won't see until refreshed. A full Claude Code restart is no longer required to pick these up;
+adds hooks/settings that your current session won't see until refreshed. A full Claude Code restart isn't needed to pick these up;
 it's only a fallback if something still looks stale by the end.
 
 ## 4. MCP servers — only what has no good CLI/skill path
