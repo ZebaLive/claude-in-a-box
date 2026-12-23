@@ -13,6 +13,14 @@ this block only orients, it does not restate them):
 - **exa** MCP = web search. **context7** = `npx ctx7 setup --codex` for live library docs.
 </stack>
 
+<superpowers_usage>
+- **brainstorming**: only when requirements are unclear or the change is large. The default output is a short spec.
+- **writing-plans**: only for work that spans several sessions or repos. Give signatures, test names and assertions, not full code.
+- **Small, clear fixes**: make them directly, without a design or plan.
+- **verification-before-completion**: load it after the last code change and before any review (`sol-loop`, `review-loop`, `requesting-code-review`) or PR, not at session start. Run the checks that prove the change works, and give the reviewer the results. Repeat it after review fixes.
+- **Subagents**: skip `using-superpowers`; load only the skills the task needs.
+</superpowers_usage>
+
 <shared_memory>
 Memory is shared across Claude Code and Codex via `~/.claude-mem/`. Both agents
 read from and write to the same SQLite + Chroma database. Use the `mem-search`
