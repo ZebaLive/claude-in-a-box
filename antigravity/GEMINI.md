@@ -12,6 +12,14 @@ this block only orients, it does not restate them):
 - **rtk** rewrites commands into compact equivalents; initialized via `rtk init --agent antigravity`.
 </stack>
 
+<superpowers_usage>
+- **brainstorming**: only when requirements are unclear or the change is large. The default output is a short spec.
+- **writing-plans**: only for work that spans several sessions or repos. Give signatures, test names and assertions, not full code.
+- **Small, clear fixes**: make them directly, without a design or plan.
+- **verification-before-completion**: load it after the last code change and before any review (`sol-loop`, `review-loop`, `requesting-code-review`) or PR, not at session start. Run the checks that prove the change works, and give the reviewer the results. Repeat it after review fixes.
+- **Subagents**: skip `using-superpowers`; load only the skills the task needs.
+</superpowers_usage>
+
 <web_fetch_and_search_routing>
 - **Fetch/screenshot a URL**: prefer the local `jina-reader` path (`localhost:3333`).
 - **Library/framework/API docs**: use Context7 first (`npx ctx7 library` / `npx ctx7 docs`).

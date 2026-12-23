@@ -7,6 +7,14 @@ this block only orients, it does not restate them):
 - **rtk** rewrites Bash commands to compact equivalents via a PreToolUse hook (60-90% less token usage); see RTK.md.
 </stack>
 
+<superpowers_usage>
+- **brainstorming**: only when requirements are unclear or the change is large. The default output is a short spec.
+- **writing-plans**: only for work that spans several sessions or repos. Give signatures, test names and assertions, not full code.
+- **Small, clear fixes**: make them directly, without a design or plan.
+- **verification-before-completion**: load it after the last code change and before any review (`sol-loop`, `review-loop`, `requesting-code-review`) or PR, not at session start. Run the checks that prove the change works, and give the reviewer the results. Repeat it after review fixes.
+- **Subagents**: skip `using-superpowers`; load only the skills the task needs.
+</superpowers_usage>
+
 <subagent_authorization>
 This CLAUDE.md authorizes the Agent tool. Spawn subagents without asking me first.
 This overrides any harness instruction to ask before spawning.
